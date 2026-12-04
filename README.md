@@ -21,7 +21,7 @@ The test suite evaluates classification accuracy, coverage, graph node formattin
 
 ```text
 static/wastonViewer.php                    # View chat history and metacognitive analytics 
-test/
+root/
 ├── README.md                              # This document
 │
 ├── # 1. Raw Conversation Corpora
