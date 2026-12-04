@@ -507,19 +507,21 @@
                 let cleanNode = {
                     id: nObj.id,
                     label: nObj.label,
-                    group: nObj.group,
-                    level: levelOverride !== undefined ? levelOverride : nObj.level,
-                    title: nObj.title,
-                    color: nObj.color,
-                    font: nObj.font,
-                    margin: nObj.margin,
-                    borderWidth: nObj.borderWidth,
-                    customTopLabel: nObj.customTopLabel
+                    group: nObj.group
                 };
+                let lvl = levelOverride !== undefined ? levelOverride : nObj.level;
+                if (lvl !== undefined && lvl !== null) cleanNode.level = lvl;
+                if (nObj.title !== undefined && nObj.title !== null) cleanNode.title = nObj.title;
+                if (nObj.color !== undefined && nObj.color !== null) cleanNode.color = nObj.color;
+                if (nObj.font !== undefined && nObj.font !== null) cleanNode.font = nObj.font;
+                if (nObj.margin !== undefined && nObj.margin !== null) cleanNode.margin = nObj.margin;
+                if (typeof nObj.borderWidth === 'number') cleanNode.borderWidth = nObj.borderWidth;
+                if (nObj.customTopLabel) cleanNode.customTopLabel = nObj.customTopLabel;
+
                 // Let user/bot nodes inherit unified box shape & widthConstraint from groups
                 if (!isBoxNode) {
-                    cleanNode.shape = nObj.shape;
-                    cleanNode.size = nObj.size;
+                    if (nObj.shape !== undefined && nObj.shape !== null) cleanNode.shape = nObj.shape;
+                    if (typeof nObj.size === 'number') cleanNode.size = nObj.size;
                 }
                 finalNodes.push(cleanNode);
                 addedNodeIds.add(nObj.id);
@@ -744,7 +746,8 @@
                         p.pathNode.color = { background: p.diagColor, border: '#FFF' };
                         p.pathNode.customTopLabel = `${p.diagIcon} ${p.diagnostic.toUpperCase()}`; 
                     } else {
-                        p.pathNode.size = 20; 
+                        p.pathNode.size = 20;
+                        p.pathNode.borderWidth = 2;
                         p.pathNode.color = { background: p.diagColor, border: '#FFF' };
                         p.pathNode.customTopLabel = null; 
                     }
@@ -794,9 +797,9 @@
                 tooltipDelay: 150
             },
             groups: {
-                root: { shape: 'star', color: { background: '#FFD700', border: '#FFF' }, font: { color: '#FFF', size: 18, bold: true } },
-                category: { shape: 'ellipse', color: { background: '#8A2BE2', border: '#A855F7' }, font: { color: '#FFF', size: 14, bold: true } },
-                cluster: { shape: 'diamond', color: { background: '#F59E0B', border: '#FBBF24' }, font: { color: '#FFF', size: 12 } },
+                root: { shape: 'star', borderWidth: 2, color: { background: '#FFD700', border: '#FFF' }, font: { color: '#FFF', size: 18, bold: true } },
+                category: { shape: 'ellipse', borderWidth: 2, color: { background: '#8A2BE2', border: '#A855F7' }, font: { color: '#FFF', size: 14, bold: true } },
+                cluster: { shape: 'diamond', borderWidth: 2, color: { background: '#F59E0B', border: '#FBBF24' }, font: { color: '#FFF', size: 12 } },
                 user: { 
                     shape: 'box',
                     widthConstraint: { minimum: 170, maximum: 230 },
