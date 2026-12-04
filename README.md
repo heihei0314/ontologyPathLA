@@ -1,4 +1,4 @@
-# Metacognitive Sequential Analytics Test & Evaluation Suite (`/test/`)
+# Metacognitive Sequential Analytics Test & Evaluation Suite 
 
 This directory contains the dataset preparation pipelines, few-shot model training scripts, threshold-tuning utilities, classifier benchmarks, cognitive path diagnostics, and generated evaluation reports for the **Mr. Watson Metacognitive Sequential Analytics** (PDEV6800Z), as well as the Agent Watson routing test suite.
 
